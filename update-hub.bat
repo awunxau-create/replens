@@ -8,10 +8,11 @@ set "URL=https://github.com/awunxau-create/replens.git"
 if exist "%REPO%\.git" (
     echo Dang cap nhat tu GitHub...
     cd /d "%REPO%"
-    git pull
+    git fetch origin
+    git checkout -B main origin/main
 ) else (
     echo Dang tai repo lan dau...
-    git clone "%URL%" "%REPO%"
+    git clone -b main "%URL%" "%REPO%"
 )
 
 echo.
